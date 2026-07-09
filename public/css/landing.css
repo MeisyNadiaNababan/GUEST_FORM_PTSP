@@ -1,0 +1,318 @@
+:root{
+    --primary:#0d6efd;
+    --primary-light:#eaf4ff;
+    --text:#1d2939;
+    --muted:#667085;
+    --border:#d0d5dd;
+    --bg:#f8fafc;
+    --radius:16px;
+}
+
+/* ===== HERO ===== */
+.hero-section{
+    background:#eaf4ff;
+    padding-top:40px;
+    padding-bottom:30px;
+}
+
+.hero-title{
+    font-size:clamp(28px, 5vw, 48px);
+    font-weight:800;
+    line-height:1.2;
+    color:var(--text);
+}
+
+.hero-desc{
+    font-size:clamp(15px, 2vw, 18px);
+    color:var(--muted);
+    margin-top:20px;
+    max-width:500px;
+}
+
+.hero-illustration{
+    background:white;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,.1);
+    aspect-ratio:4/3;
+}
+
+.hero-illustration img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+}
+
+/* BUTTON */
+.btn-primary-ptsp{
+    background:var(--primary);
+    color:white;
+    padding:14px 28px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.btn-primary-ptsp:hover{
+    color:white;
+}
+
+.btn-outline-ptsp{
+    border:2px solid var(--primary);
+    color:var(--primary);
+    padding:14px 28px;
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+}
+
+/* ===== STAT CARD ===== */
+.stat-card{
+    background:white;
+    border:1px solid #dee2e6;
+    border-radius:16px;
+    padding:25px;
+    display:flex;
+    align-items:center;
+    gap:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,.05);
+}
+
+.stat-icon{
+    width:50px;
+    height:50px;
+    background:var(--primary-light);
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    color:var(--primary);
+}
+
+.stat-value{
+    font-size:34px;
+    font-weight:700;
+}
+
+.stat-label{
+    color:var(--muted);
+}
+
+/* ===== SECTION ===== */
+.section-title{
+    font-size:clamp(26px, 4vw, 42px);
+    font-weight:800;
+    color:#0f172a;
+}
+
+.section-desc{
+    color:var(--muted);
+    font-size:clamp(15px, 2vw, 18px);
+}
+
+/* ===== LAYANAN ===== */
+.layanan-card{
+    background:#eef6ff;
+    border:1px solid #d5e6fa;
+    border-radius:16px;
+    padding:30px;
+    height:100%;
+    transition:.3s;
+}
+
+.layanan-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+}
+
+.layanan-icon{
+    width:55px;
+    height:55px;
+    background:white;
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:var(--primary);
+    font-size:25px;
+    margin-bottom:20px;
+}
+
+.layanan-card h6{
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.layanan-card p{
+    color:var(--muted);
+    font-size:16px;
+}
+
+/* ===== CARA PENGGUNAAN ===== */
+.cara-section{
+    background:#eef5fb;
+    padding:100px 0;
+}
+
+.cara-flow{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    gap:40px;
+    margin-top:70px;
+}
+
+.cara-step{
+    width:320px;
+    text-align:center;
+}
+
+.cara-num{
+    width:clamp(60px, 10vw, 90px);
+    height:clamp(60px, 10vw, 90px);
+    background:#0068c9;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin:auto;
+    font-size:clamp(24px, 4vw, 36px);
+    font-weight:700;
+    box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.cara-step h6{
+    margin-top:30px;
+    margin-bottom:15px;
+    font-size:clamp(20px, 3vw, 30px);
+    font-weight:700;
+}
+
+.cara-step p{
+    color:var(--muted);
+    font-size:clamp(14px, 2vw, 18px);
+    line-height:1.7;
+}
+
+.cara-connector{
+    width:220px;
+    height:3px;
+    background:#c6d2df;
+    border-radius:20px;
+    margin-top:45px;
+}
+
+@media(max-width:992px){
+
+    .cara-flow{
+        flex-direction:column;
+        align-items:center;
+        gap:30px;
+    }
+
+    .cara-connector{
+        width:3px;
+        height:80px;
+        margin-top:0;
+    }
+
+    .cara-step{
+        width:100%;
+        max-width:350px;
+    }
+}
+
+/* ===== TABLET (max 768px) ===== */
+@media(max-width:768px){
+
+    .hero-section{
+        padding-top:24px;
+        padding-bottom:20px;
+        text-align:center;
+    }
+
+    .hero-desc{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-illustration{
+        margin-top:24px;
+        aspect-ratio:16/10;
+    }
+
+    .d-flex.gap-3.mt-4{
+        justify-content:center;
+        flex-wrap:wrap;
+    }
+
+    .stat-card{
+        padding:18px;
+        gap:14px;
+    }
+
+    .stat-value{
+        font-size:26px;
+    }
+
+    .stat-icon{
+        width:44px;
+        height:44px;
+        font-size:20px;
+    }
+
+    .cara-section{
+        padding:60px 0;
+    }
+
+    .layanan-card{
+        padding:22px;
+    }
+
+    .layanan-card h6{
+        font-size:20px;
+    }
+
+    .layanan-card p{
+        font-size:15px;
+    }
+
+    .layanan-icon{
+        width:48px;
+        height:48px;
+        font-size:22px;
+        margin-bottom:15px;
+    }
+}
+
+/* ===== HP KECIL (max 480px) ===== */
+@media(max-width:480px){
+
+    .hero-illustration{
+        border-radius:14px;
+        aspect-ratio:4/3;
+    }
+
+    .btn-primary-ptsp,
+    .btn-outline-ptsp{
+        padding:12px 20px;
+        font-size:15px;
+        width:100%;
+        text-align:center;
+    }
+
+    .stat-card{
+        flex-direction:column;
+        text-align:center;
+        gap:10px;
+    }
+
+    .cara-num{
+        font-size:22px;
+    }
+}

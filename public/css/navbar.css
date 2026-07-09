@@ -1,0 +1,27 @@
+.ptsp-navbar {
+    background: #fff;
+    border-bottom: 1px solid #eef1f5;
+    padding: 0.9rem 0;
+}
+.ptsp-navbar .brand {
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--ptsp-primary);
+}
+.ptsp-navbar .nav-links a {
+    color: #444;
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+.ptsp-navbar .nav-links a.active,
+.ptsp-navbar .nav-links a:hover { color: var(--ptsp-primary); font-weight: 700; }
+
+.btn-masuk-admin {
+    background: var(--ptsp-primary);
+    color: #fff !important;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+.btn-masuk-admin:hover { background: var(--ptsp-primary-dark); }

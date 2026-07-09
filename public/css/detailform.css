@@ -1,0 +1,65 @@
+.ringkasan-box {
+    background: var(--ptsp-blue-light);
+    border-radius: 10px;
+    padding: 1.3rem;
+}
+.ringkasan-divider { border-top: 1px solid #eef1f5; margin: 0.5rem 0 1.1rem; }
+.ringkasan-subtitle {
+    color: var(--ptsp-primary);
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.ringkasan-label {
+    font-size: 0.78rem;
+    color: var(--ptsp-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.ringkasan-value { font-weight: 700; margin-bottom: 0.6rem; }
+
+/* ===== NOTICE BOXES =====
+   .alert-info-ptsp   -> biru (informasi netral: keamanan data, petunjuk)
+   .alert-danger-ptsp -> merah muda (peringatan/pernyataan tanggung jawab)
+*/
+.alert-info-ptsp,
+.alert-danger-ptsp {
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    text-align: left;
+}
+
+.alert-info-ptsp {
+    background: var(--ptsp-blue-light);
+    color: #1a4f80;
+}
+.alert-info-ptsp i {
+    color: var(--ptsp-primary);
+    font-size: 1.05rem;
+    line-height: 1.4;
+    flex-shrink: 0;
+}
+.alert-info-ptsp strong {
+    display: block;
+    color: var(--ptsp-text);
+    margin-bottom: 0.15rem;
+}
+
+.alert-danger-ptsp {
+    background: #fdeeee;
+    color: #a83232;
+}
+.alert-danger-ptsp i {
+    color: #d32f2f;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    flex-shrink: 0;
+}

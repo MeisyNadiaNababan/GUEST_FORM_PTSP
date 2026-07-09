@@ -1,0 +1,20 @@
+.success-icon {
+    width: 90px; height: 90px;
+    background: var(--ptsp-primary);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    box-shadow: 0 8px 24px rgba(13,94,184,0.3);
+}
+
+.success-card {
+    background: #fff;
+    border: 1px solid #eef1f5;
+    border-radius: var(--ptsp-radius);
+    padding: 1.5rem;
+    max-width: 560px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}

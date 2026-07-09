@@ -1,0 +1,521 @@
+/* ===== ADMIN LAYOUT (sidebar + konten) ===== */
+.admin-body { background: #f4f8fb; display: flex; min-height: 100vh; }
+
+.admin-sidebar {
+    width: 250px;
+    background: #eaf4fd;
+    display: flex;
+    flex-direction: column;
+    padding: 1.4rem 1rem;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    transition: width 0.25s ease, padding 0.25s ease;
+}
+.sidebar-brand {
+    padding: 0 0.5rem 1.2rem;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+.sidebar-toggle-btn {
+    border: none;
+    background: transparent;
+    color: #667085;
+    font-size: 1.05rem;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.sidebar-toggle-btn:hover {
+    background: rgba(13,94,184,0.1);
+    color: var(--ptsp-primary);
+}
+
+/* Tombol bulat mengambang untuk membuka sidebar kembali saat tertutup */
+.sidebar-reopen-btn {
+    position: fixed;
+    top: 22px;
+    left: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #e3e8ee;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    color: #45526b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 40;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, visibility 0.2s ease, background 0.15s ease, color 0.15s ease;
+}
+.sidebar-reopen-btn:hover {
+    background: var(--ptsp-blue-light);
+    color: var(--ptsp-primary);
+}
+
+/* Saat sidebar collapsed: sembunyikan sidebar, tampilkan tombol reopen */
+body.sidebar-collapsed .admin-sidebar {
+    width: 0;
+    padding: 0;
+    border: none;
+}
+body.sidebar-collapsed .admin-sidebar * {
+    opacity: 0;
+    visibility: hidden;
+}
+body.sidebar-collapsed .sidebar-reopen-btn {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.sidebar-menu { list-style: none; padding: 0; margin: 0; flex-grow: 1; }
+.sidebar-menu li a {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 10px;
+    color: #45526b;
+    font-weight: 500;
+    font-size: 0.92rem;
+    margin-bottom: 0.3rem;
+}
+.sidebar-menu li a:hover { background: rgba(13,94,184,0.08); }
+.sidebar-menu li a.active { background: var(--ptsp-primary); color: #fff; }
+.sidebar-footer { border-top: 1px solid rgba(0,0,0,0.06); padding-top: 1rem; }
+.btn-keluar {
+    width: 100%;
+    background: transparent;
+    border: 1.5px solid #e57373;
+    color: #d32f2f;
+    border-radius: 8px;
+    padding: 0.45rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+.btn-keluar:hover { background: #ffebee; }
+
+.admin-content { flex: 1; padding: 1.8rem 2.2rem; min-width: 0; }
+.admin-footer {
+    margin-top: 2.5rem;
+    padding: 1.2rem 0;
+    border-top: 1px solid #e5e9ef;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+/* ===== DASHBOARD ===== */
+
+/* Wrapper form badge tanggal (dipindahkan dari dashboard.blade.php) */
+.tanggal-badge-form {
+    display: inline-block;
+}
+
+.tanggal-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #e3e8ee;
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: #0f172a;
+    cursor: pointer;
+}
+.tanggal-badge input[type="date"] {
+    border: none;
+    outline: none;
+    font-weight: 600;
+    color: #0f172a;
+    background: transparent;
+    cursor: pointer;
+}
+
+.stat-box {
+    background: #fff;
+    border-radius: var(--ptsp-radius);
+    padding: 1.4rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.stat-box-icon {
+    width: 42px; height: 42px;
+    background: var(--ptsp-blue-light);
+    color: var(--ptsp-primary);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+}
+.stat-box-label { color: var(--ptsp-muted); font-size: 0.85rem; font-weight: 600; }
+.stat-box-value { font-size: 1.8rem; font-weight: 800; }
+.badge-percent { font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 20px; height: fit-content; }
+.badge-percent.up { background: #e3f7e9; color: #2e7d32; }
+.badge-percent.down { background: #fdecea; color: #c62828; }
+
+.table-card {
+    background: #fff;
+    border-radius: var(--ptsp-radius);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+.table-card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.1rem 1.3rem;
+    border-bottom: 1px solid #f0f2f5;
+}
+.table thead th {
+    background: #fafcfe;
+    color: #8a94a6;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    border-bottom: 1.5px solid #f0f2f5;
+    padding: 0.85rem 1rem;
+    white-space: nowrap;
+}
+.table tbody td { padding: 0.9rem 1rem; border-bottom: 1px solid #f5f6f8; vertical-align: middle; font-size: 0.88rem; }
+.table tbody tr:last-child td { border-bottom: none; }
+
+.badge-status { padding: 0.32rem 0.8rem; border-radius: 20px; font-size: 0.78rem; font-weight: 600; }
+.badge-status.selesai { background: #eef6ff; color: #1565c0; }
+.badge-status.menunggu { background: #e9f1fb; color: #2565b0; }
+
+.btn-export-pdf, .btn-perbarui {
+    border: 1.5px solid #e3e8ee;
+    background: #fff;
+    color: #445;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-flex; align-items: center; gap: 0.35rem;
+}
+.btn-export-pdf { background: var(--ptsp-primary); color: #fff; border-color: var(--ptsp-primary); }
+.btn-export-pdf:hover { background: var(--ptsp-primary-dark); color: #fff; }
+.btn-perbarui:hover { background: #f4f6f9; }
+
+.tren-bar-wrap { text-align: center; width: 60px; }
+.tren-bar {
+    width: 34px;
+    margin: 0 auto;
+    background: #bfe0ff;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.3s;
+}
+.tren-bar.active { background: var(--ptsp-primary); }
+.tren-label { margin-top: 0.6rem; font-size: 0.8rem; color: var(--ptsp-muted); font-weight: 600; }
+
+.info-card {
+    background: #fff;
+    border-radius: var(--ptsp-radius);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 1.4rem;
+    height: 100%;
+}
+.info-item {
+    background: var(--ptsp-blue-light);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.85rem;
+    color: #375;
+    margin-bottom: 0.6rem;
+    display: flex; gap: 0.5rem; align-items: flex-start;
+}
+
+/* ===== DATA TAMU ===== */
+.breadcrumb-small { font-size: 0.82rem; }
+.filter-card {
+    background: #fff;
+    border-radius: var(--ptsp-radius);
+    padding: 1.2rem 1.4rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.filter-card .form-control, .filter-card .form-select { border-radius: 8px; font-size: 0.88rem; }
+.btn-filter-submit {
+    background: var(--ptsp-primary);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0.55rem;
+}
+.btn-filter-submit:hover { background: var(--ptsp-primary-dark); }
+
+.btn-toggle-status {
+    border: none;
+    border-radius: 20px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.btn-toggle-status.sudah { background: #e3f2fd; color: #1565c0; }
+.btn-toggle-status.sudah:hover { background: #bbdefb; }
+.btn-toggle-status.belum { background: #e9eef5; color: #55627a; }
+.btn-toggle-status.belum:hover { background: #d9e1ec; }
+
+.mini-stat {
+    background: #fff;
+    border-radius: var(--ptsp-radius);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.mini-stat-icon {
+    width: 46px; height: 46px;
+    background: var(--ptsp-primary);
+    color: #fff;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+}
+.mini-stat-icon.dark { background: #37474f; }
+/* ==================================================
+   TOMBOL AKSI TABEL (Lihat / Edit / Hapus)
+================================================== */
+.aksi-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-aksi {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+.btn-aksi:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+.btn-aksi-view   { background: #e7f1fd; color: #0d6efd; }
+.btn-aksi-edit   { background: #fff4e0; color: #e08e00; }
+.btn-aksi-delete { background: #fde8e8; color: #dc3545; }
+
+/* Tombol aksi versi besar (dipakai di halaman Detail) */
+.btn-aksi-lg {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: none;
+    border-radius: 10px;
+    padding: 0.75rem 1.3rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+}
+.btn-aksi-lg:hover { opacity: 0.85; transform: translateY(-1px); }
+.btn-aksi-lg-edit   { background: #fff4e0; color: #b06a00; }
+.btn-aksi-lg-delete { background: #fde8e8; color: #dc3545; }
+
+/* ==================================================
+   HALAMAN DETAIL DATA TAMU
+================================================== */
+.detail-card {
+    background: #fff;
+    border-radius: var(--ptsp-radius);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    overflow: hidden;
+}
+
+.detail-header {
+    background: linear-gradient(135deg, var(--ptsp-primary), var(--ptsp-primary-dark));
+    padding: 1.8rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.detail-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.detail-header h4 { color: #fff; }
+.detail-header .detail-subtitle { color: rgba(255,255,255,0.85); font-size: 0.92rem; }
+.detail-header .btn-toggle-status {
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+}
+
+.detail-body { padding: 1.8rem 2rem; }
+
+.detail-item {
+    background: var(--ptsp-blue-light);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    height: 100%;
+}
+
+.detail-item-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ptsp-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+.detail-item-label {
+    font-size: 0.74rem;
+    color: var(--ptsp-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.2rem;
+}
+
+.detail-item-value {
+    font-weight: 600;
+    color: #1c2536;
+    font-size: 0.94rem;
+    line-height: 1.4;
+}
+
+/* ==================================================
+   HALAMAN EDIT DATA TAMU (form)
+================================================== */
+.form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.6rem;
+}
+.form-section-title .bar {
+    width: 5px;
+    height: 32px;
+    background: var(--ptsp-primary);
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+.form-section-title h5 {
+    margin: 0;
+    font-weight: 700;
+    color: #1c2536;
+}
+.form-section-title p {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--ptsp-muted);
+}
+
+.tamu-page .form-label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #344054;
+    margin-bottom: 0.4rem;
+}
+.tamu-page .form-control,
+.tamu-page .form-select {
+    border-radius: 10px;
+    border: 1.5px solid #e3e8ee;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    background: #fbfcfe;
+}
+.tamu-page .form-control:focus,
+.tamu-page .form-select:focus {
+    border-color: var(--ptsp-primary);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(13,94,184,0.1);
+}
+
+.btn-batal {
+    background: #eef2f6;
+    color: #475467;
+    border: none;
+    border-radius: 10px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    transition: background 0.15s ease;
+}
+.btn-batal:hover { background: #e1e7ee; color: #344054; }
+
+.btn-next {
+    background: var(--ptsp-primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.7rem 1.6rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.15s ease;
+}
+.btn-next:hover { background: var(--ptsp-primary-dark); }
+
+/* ==================================================
+   TOMBOL TAMBAH DATA (Data Tamu)
+================================================== */
+.btn-tambah-data {
+    border: none;
+    background: #16a34a;
+    color: #fff;
+    border-radius: 8px;
+    padding: 0.45rem 0.9rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    transition: background 0.15s ease;
+}
+.btn-tambah-data:hover {
+    background: #15803d;
+    color: #fff;
+}

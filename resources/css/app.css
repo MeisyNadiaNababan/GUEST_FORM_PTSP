@@ -1,0 +1,81 @@
+:root {
+    --ptsp-primary: #0d5eb8;
+    --ptsp-primary-dark: #0a4a92;
+    --ptsp-blue-light: #eaf4fd;
+    --ptsp-blue-bg: #f4faff;
+    --ptsp-text: #1a2233;
+    --ptsp-muted: #6b7688;
+    --ptsp-radius: 14px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--ptsp-text);
+    background: #fff;
+}
+
+a { text-decoration: none; }
+
+/* ===== BUTTONS (dipakai di semua halaman) ===== */
+.btn-primary-ptsp {
+    background: var(--ptsp-primary);
+    color: #fff;
+    border: none;
+    padding: 0.65rem 1.4rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    justify-content: center;
+}
+.btn-primary-ptsp:hover { background: var(--ptsp-primary-dark); color: #fff; }
+
+.btn-outline-ptsp {
+    background: #fff;
+    color: var(--ptsp-primary);
+    border: 1.5px solid var(--ptsp-primary);
+    padding: 0.65rem 1.4rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    justify-content: center;
+}
+.btn-outline-ptsp:hover { background: var(--ptsp-blue-light); color: var(--ptsp-primary); }
+
+.btn-light-ptsp {
+    background: #f1f3f6;
+    color: #444;
+    border: none;
+    padding: 0.65rem 1.4rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+.btn-light-ptsp:hover { background: #e6e8ec; color: #222; }
+
+/* ===== FOOTER PUBLIK (dipakai di semua halaman publik) ===== */
+.ptsp-footer {
+    background: var(--ptsp-blue-light);
+    padding: 1.5rem 0;
+    margin-top: 3rem;
+}
+
+/* ===== PAGINATION (dipakai di admin.css juga, taruh di sini biar 1 sumber) ===== */
+.pagination-custom .pagination { margin: 0; gap: 4px; }
+.pagination-custom .page-link {
+    border-radius: 8px !important;
+    border: 1.5px solid #e8e8e8;
+    color: #555;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.65rem;
+    min-width: 34px;
+    text-align: center;
+}
+.pagination-custom .page-item.active .page-link { background: var(--ptsp-primary); border-color: var(--ptsp-primary); color: #fff; }
+.pagination-custom .page-link:hover { background: var(--ptsp-blue-light); border-color: #bcd; color: var(--ptsp-primary); }
+.pagination-custom p, .pagination-custom [role="status"] { display: none !important; }

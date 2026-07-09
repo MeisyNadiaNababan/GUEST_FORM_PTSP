@@ -1,0 +1,275 @@
+/* ==================================================
+   FORMULIR GUEST PTSP DIGITAL
+================================================== */
+
+.formulir-page{
+    background:#eef4f8;
+    min-height:100vh;
+    padding:40px 0 60px;
+}
+
+/* ==================================================
+   HEADER
+================================================== */
+
+.form-page-title{
+    font-size:54px;
+    font-weight:800;
+    text-align:center;
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+.form-page-subtitle{
+    text-align:center;
+    font-size:22px;
+    color:#667085;
+    margin-bottom:40px;
+}
+
+/* ==================================================
+   STEPPER
+================================================== */
+
+.stepper-card{
+    background:#fff;
+    border-radius:20px;
+    padding:35px 50px;
+    margin-bottom:30px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.stepper-wrapper{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.step-item{
+    flex:1;
+    text-align:center;
+    position:relative;
+}
+
+.step-item:not(:last-child)::after{
+    content:'';
+    position:absolute;
+    top:22px;
+    left:60%;
+    width:80%;
+    height:2px;
+    background:#d8dee6;
+}
+
+.step-circle{
+    width:52px;
+    height:52px;
+    border-radius:50%;
+    background:#e7ebf0;
+    color:#667085;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:auto;
+    font-size:20px;
+    font-weight:700;
+}
+
+.step-circle.active{
+    background:#0d5eb8;
+    color:#fff;
+}
+
+.step-label{
+    margin-top:12px;
+    font-size:18px;
+    color:#98a2b3;
+    font-weight:600;
+}
+
+.step-label.active{
+    color:#0d5eb8;
+}
+
+/* ==================================================
+   CARD FORM
+================================================== */
+
+.form-card{
+    background:#fff;
+    border:1px solid #d0d5dd;
+    border-radius:18px;
+    padding:40px;
+    box-shadow:0 5px 15px rgba(0,0,0,.04);
+}
+
+.form-card-title{
+    display:flex;
+    align-items:flex-start;
+    gap:16px;
+    margin-bottom:35px;
+}
+
+.form-card-title .bar{
+    width:5px;
+    height:55px;
+    background:#0d5eb8;
+    border-radius:10px;
+}
+
+.form-card-title h3{
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:5px;
+}
+
+.form-card-title p{
+    color:#667085;
+    font-size:18px;
+}
+
+/* ==================================================
+   INPUT
+================================================== */
+
+.form-label{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+.form-control,
+.form-select{
+    height:64px;
+    border-radius:12px;
+    border:1.5px solid #cfd4dc;
+    font-size:18px;
+    padding:16px 18px;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#0d5eb8;
+    box-shadow:0 0 0 4px rgba(13,94,184,.10);
+}
+
+textarea.form-control{
+    height:150px;
+    resize:none;
+}
+
+/* ==================================================
+   DIVIDER
+================================================== */
+
+.form-divider{
+    border-top:1px solid #d7dde5;
+    margin:40px 0;
+}
+
+/* ==================================================
+   BUTTON
+================================================== */
+
+.form-action{
+    display:flex;
+    justify-content:flex-end;
+    gap:18px;
+}
+
+.btn-batal{
+    background:#cfe5f7;
+    color:#35506b;
+    border:none;
+    width:130px;
+    height:62px;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:600;
+}
+
+.btn-next{
+    background:#2196f3;
+    color:#fff;
+    border:none;
+    width:190px;
+    height:62px;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:600;
+}
+
+.btn-next:hover{
+    background:#0d86ea;
+}
+
+/* ==================================================
+   SECURITY
+================================================== */
+
+.security-card{
+    margin-top:30px;
+    background:#dcebfa;
+    border-left:5px solid #0d5eb8;
+    border-radius:16px;
+    padding:28px;
+    display:flex;
+    gap:18px;
+}
+
+.security-icon{
+    font-size:32px;
+    color:#0d5eb8;
+}
+
+.security-title{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+.security-desc{
+    color:#475467;
+    font-size:17px;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media(max-width:992px){
+
+    .form-page-title{
+        font-size:34px;
+    }
+
+    .form-page-subtitle{
+        font-size:18px;
+    }
+
+    .stepper-wrapper{
+        flex-direction:column;
+        gap:30px;
+    }
+
+    .step-item::after{
+        display:none;
+    }
+
+    .form-card{
+        padding:25px;
+    }
+
+    .form-card-title h3{
+        font-size:28px;
+    }
+
+    .form-action{
+        flex-direction:column;
+    }
+
+    .btn-batal,
+    .btn-next{
+        width:100%;
+    }
+}
