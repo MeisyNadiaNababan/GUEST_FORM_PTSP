@@ -15,7 +15,7 @@
     </style>
 </head>
 <body>
-    <h2>PTSP Digital - Data Tamu</h2>
+    <h2>PTSP Guest Form - Data Tamu</h2>
     <p class="subtitle">Dicetak pada: {{ $tanggalCetak->format('d M Y H:i') }} WIB</p>
 
     <table>

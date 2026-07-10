@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="description" content="{{ $metaDescription ?? 'Layanan Terpadu Digital - Pendaftaran tamu dan akses layanan publik dalam satu pintu.' }}">
     <meta name="theme-color" content="#0d6efd">
-    <title>{{ $title ?? 'PTSP Digital' }}</title>
+    <title>{{ $title ?? 'PTSP Guest Form' }}</title>
 
     <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/logo-ptsp.png') }}">
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('images/logo-ptsp.png') }}">

@@ -14,7 +14,7 @@ class TamuFormController extends Controller
     public function create()
     {
         return view('formulir.index', [
-            'title' => 'Formulir Tamu - PTSP Digital',
+            'title' => 'Formulir Tamu - PTSP Guest Form',
         ]);
     }
 
@@ -67,7 +67,7 @@ class TamuFormController extends Controller
     public function selesai(TamuModel $tamu)
     {
         return view('formulir.selesai', [
-            'title' => 'Pendaftaran Berhasil - PTSP Digital',
+            'title' => 'Pendaftaran Berhasil - PTSP Guest Form',
             'tamu'  => $tamu,
         ]);
     }

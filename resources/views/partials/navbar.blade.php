@@ -1,8 +1,8 @@
 <nav class="ptsp-navbar">
     <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
         <a href="{{ route('landing') }}" class="brand d-flex align-items-center gap-2">
-            <img src="{{ asset('images/logo-ptsp.png') }}" alt="PTSP Digital" class="brand-logo" width="52" height="52">
-            <span>PTSP Digital</span>
+            <img src="{{ asset('images/logo-ptsp.png') }}" alt="PTSP Guest Form" class="brand-logo" width="52" height="52">
+            <span>PTSP Guest Form</span>
         </a>
 
         <div class="nav-links d-none d-md-flex align-items-center gap-4">

@@ -60,7 +60,7 @@ class DashboardController extends Controller
             ->first();
 
         return view('admin.dashboard', [
-            'title'               => 'Dashboard Admin - PTSP Digital',
+            'title'               => 'Dashboard Admin - PTSP Guest Form',
             'activeMenu'          => 'dashboard',
             'tanggalPilih'        => $tanggalPilih,
             'totalTamu'           => $totalTamu,

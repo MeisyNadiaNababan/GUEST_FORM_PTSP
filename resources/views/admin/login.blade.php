@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ $title ?? 'Login Admin - PTSP Digital' }}</title>
+    <title>{{ $title ?? 'Login Admin - PTSP Guest Form' }}</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -17,8 +17,8 @@
 
     <div class="login-header text-center py-4">
         <a href="{{ route('landing') }}" class="brand-login">
-            <img src="{{ asset('images/logo-ptsp.png') }}" alt="PTSP Digital" class="brand-login-logo">
-            PTSP Digital
+            <img src="{{ asset('images/logo-ptsp.png') }}" alt="PTSP Guest Form" class="brand-login-logo">
+            PTSP Guest Form
         </a>
     </div>
 
@@ -26,7 +26,7 @@
         <div class="login-card">
             <div class="login-icon mx-auto"><i class="bi bi-shield-lock-fill"></i></div>
             <h4 class="text-center fw-bold mt-3 mb-0">Login Admin</h4>
-            <p class="text-center text-muted small">PTSP DIGITAL</p>
+            <p class="text-center text-muted small">PTSP GUEST FORM</p>
 
             @if ($errors->any())
                 <div class="alert alert-danger py-2 small">

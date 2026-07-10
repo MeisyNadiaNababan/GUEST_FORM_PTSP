@@ -61,7 +61,7 @@ class TamuController extends Controller
         $tingkatSelesai   = $totalSemua > 0 ? round(($totalSudah / $totalSemua) * 100) : 0;
 
         return view('admin.tamu.index', [
-            'title'            => 'Data Tamu - PTSP Digital',
+            'title'            => 'Data Tamu - PTSP Guest Form',
             'activeMenu'       => 'tamu',
             'tamus'            => $tamus,
             'tamuHariIni'      => $tamuHariIni,
@@ -91,7 +91,7 @@ class TamuController extends Controller
     public function create()
     {
         return view('admin.tamu.create', [
-            'title'      => 'Tambah Tamu - PTSP Digital',
+            'title'      => 'Tambah Tamu - PTSP Guest Form',
             'activeMenu' => 'tamu',
         ]);
     }
@@ -127,7 +127,7 @@ class TamuController extends Controller
     public function show(TamuModel $tamu)
     {
         return view('admin.tamu.show', [
-            'title'      => 'Detail Tamu - PTSP Digital',
+            'title'      => 'Detail Tamu - PTSP Guest Form',
             'activeMenu' => 'tamu',
             't'          => $tamu,
         ]);
@@ -139,7 +139,7 @@ class TamuController extends Controller
     public function edit(TamuModel $tamu)
     {
         return view('admin.tamu.edit', [
-            'title'      => 'Edit Tamu - PTSP Digital',
+            'title'      => 'Edit Tamu - PTSP Guest Form',
             'activeMenu' => 'tamu',
             't'          => $tamu,
         ]);
@@ -216,7 +216,7 @@ class TamuController extends Controller
     public function importForm()
     {
         return view('admin.tamu.import', [
-            'title'      => 'Import Data Tamu - PTSP Digital',
+            'title'      => 'Import Data Tamu - PTSP Guest Form',
             'activeMenu' => 'tamu',
         ]);
     }

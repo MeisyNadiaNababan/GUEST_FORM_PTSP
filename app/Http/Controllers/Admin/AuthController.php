@@ -15,7 +15,7 @@ class AuthController extends Controller
         }
 
         return view('admin.login', [
-            'title' => 'Login Admin - PTSP Digital',
+            'title' => 'Login Admin - PTSP Guest Form',
         ]);
     }
 

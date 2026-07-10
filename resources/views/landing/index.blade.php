@@ -8,7 +8,7 @@
         <div class="row align-items-center g-5">
             <div class="col-lg-6">
                 <h1 class="hero-title">
-                    Selamat Datang di <span class="text-primary">Layanan Terpadu Digital</span>
+                    Selamat Datang di <span class="text-primary">PTSP Guest Form</span>
                 </h1>
                 <p class="hero-desc">
                     Solusi praktis dan cepat untuk pendaftaran tamu serta akses layanan publik dalam satu pintu.
@@ -21,7 +21,7 @@
             </div>
             <div class="col-lg-6">
                 <div class="hero-illustration">
-                    <img src="{{ asset('images/landingpage.png') }}" alt="Ilustrasi Layanan PTSP Digital" class="hero-illustration-img">
+                    <img src="{{ asset('images/landingpage.png') }}" alt="Ilustrasi Layanan PTSP Guest Form" class="hero-illustration-img">
                 </div>
             </div>
         </div>

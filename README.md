@@ -55,7 +55,7 @@ Dibangun dengan **Laravel** (Blade + Bootstrap 5).
 
 1. **Clone repository**
    ```bash
-   git clone <url-repository-anda>.git
+   git clone https://github.com/MeisyNadiaNababan/GUEST_FORM_PTSP.git
    cd GUEST_FORM_PTSP
    ```
 
